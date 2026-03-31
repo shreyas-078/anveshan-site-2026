@@ -12,7 +12,7 @@ const deptColors: Record<string, string> = {
 }
 
 function TeamCard({ member }: { member: (typeof teamMembers)[0] }) {
-  const color = deptColors[member.department] || '#8A2BE2'
+  const color = deptColors[member.department ?? ''] || '#8A2BE2'
 
   // Generate a unique gradient avatar based on member name
   const seed = member.name.charCodeAt(0) + member.name.charCodeAt(member.name.length - 1)

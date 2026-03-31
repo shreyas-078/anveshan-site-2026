@@ -5,30 +5,11 @@ import Zoom from 'yet-another-react-lightbox/plugins/zoom'
 import 'yet-another-react-lightbox/styles.css'
 import Masonry from 'react-masonry-css'
 
-import g1  from '../assets/images/gallery/DSC_0049.JPG'
-import g2  from '../assets/images/gallery/DSC_0133.JPG'
-import g3  from '../assets/images/gallery/DSC_0146.JPG'
-import g4  from '../assets/images/gallery/DSC_0284.JPG'
-import g5  from '../assets/images/gallery/DSC_0287.JPG'
-import g6  from '../assets/images/gallery/DSC_0395.JPG'
-import g7  from '../assets/images/gallery/DSC_0435.JPG'
-import g8  from '../assets/images/gallery/DSC_0456.JPG'
-import g9  from '../assets/images/gallery/DSC_0479.JPG'
-import g10 from '../assets/images/gallery/DSC_0558.JPG'
-import g11 from '../assets/images/gallery/DSC_0570.JPG'
-import g12 from '../assets/images/gallery/DSC_0673.JPG'
-import g13 from '../assets/images/gallery/DSC_0688.JPG'
-import g14 from '../assets/images/gallery/DSC_0803.JPG'
-import g15 from '../assets/images/gallery/DSC_0883.JPG'
-import g16 from '../assets/images/gallery/hm.JPG'
-import g17 from '../assets/images/gallery/IMG_7233.JPG'
-import g18 from '../assets/images/gallery/IMG_7238.JPG'
-import g19 from '../assets/images/gallery/team2.jpg'
-import g20 from '../assets/images/gallery/team3.jpg'
-import g21 from '../assets/images/gallery/team4.jpg'
-import g22 from '../assets/images/gallery/team.jpeg'
-
-const rawImages = [g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,g11,g12,g13,g14,g15,g16,g17,g18,g19,g20,g21,g22]
+const imageModules = import.meta.glob<{ default: string }>(
+  '../assets/images/gallery/*',
+  { eager: true }
+)
+const rawImages = Object.values(imageModules).map((m) => m.default)
 
 // Shuffle once at module load time
 function shuffle<T>(arr: T[]): T[] {

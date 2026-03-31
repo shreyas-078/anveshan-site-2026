@@ -130,47 +130,6 @@ function CategoryGrid() {
   )
 }
 
-/* ── Schedule bar ─────────────────────────────────────────────────── */
-const days = [
-  { label: 'Day 01', date: 'April 9', note: 'Cricket, Basketball, Table Tennis' },
-  { label: 'Day 02', date: 'April 10', note: 'Web Wizards, Bug Busters, Football, Volleyball' },
-  { label: 'Day 03', date: 'April 11', note: 'Blind Coding, Prompt to Pixel, Housie' },
-]
-
-function ScheduleBar() {
-  return (
-    <section className="border-t border-[#1a1a1a]">
-      <div className="max-w-5xl mx-auto section-padding py-16">
-        <FadeIn className="mb-10">
-          <p className="font-mono text-[0.6rem] text-text-muted tracking-[0.4em] uppercase">
-            Schedule
-          </p>
-        </FadeIn>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 border-t border-[#1a1a1a]">
-          {days.map((day, i) => (
-            <FadeIn
-              key={day.label}
-              delay={i * 0.08}
-              className="py-8 sm:px-6 first:pl-0 border-b sm:border-b-0 sm:border-r border-[#1a1a1a] last:border-0"
-            >
-              <p className="font-mono text-[0.55rem] text-[#8A2BE2] tracking-[0.35em] uppercase mb-1">
-                {day.label}
-              </p>
-              <p className="font-display text-3xl lg:text-4xl font-black text-white leading-none mb-3">
-                {day.date}
-              </p>
-              <p className="font-body text-sm lg:text-base text-text-muted leading-relaxed">
-                {day.note}
-              </p>
-            </FadeIn>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /* ── Event name marquee ───────────────────────────────────────────── */
 const marqueeItems = events.filter((e) => e.id !== 'bug-busters').map((e) => e.name)
 
