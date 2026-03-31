@@ -1,0 +1,263 @@
+@import './theme.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Azurite display font ──────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Azurite';
+  src: url('../assets/fonts/Azurite Regular.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  @media (min-width: 1024px) {
+    html { font-size: 17px; }
+  }
+
+  @media (min-width: 1280px) {
+    html { font-size: 18px; }
+  }
+
+  @media (min-width: 1536px) {
+    html { font-size: 19px; }
+  }
+
+  body {
+    @apply bg-bg text-text font-body antialiased overflow-x-hidden;
+    background-color: var(--color-bg);
+  }
+
+  /* Preserve h tags without a default font-family forcing */
+  h1, h2, h3, h4 {
+    font-family: 'Orbitron', sans-serif;
+  }
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-violet-dim); }
+
+/* ── Selection ─────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(138, 43, 226, 0.35);
+  color: #fff;
+}
+
+/* ── Layout helpers ────────────────────────────────────────────────────── */
+@layer components {
+  .section-padding {
+    @apply px-4 sm:px-8 lg:px-16 xl:px-24;
+  }
+
+  /* Structural line — a thin horizontal rule with character */
+  .rule {
+    @apply w-full h-px bg-[#2a2a2a];
+  }
+
+  /* Glass only used sparingly (navbar) */
+  .glass {
+    background: rgba(8, 8, 8, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  /* Grid overlay for hero only */
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(138, 43, 226, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(138, 43, 226, 0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  /* ── Fill-wipe button ─── */
+  .btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--color-violet);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: -1;
+  }
+
+  .btn > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-fill {
+    padding: 0.875rem 1.75rem;
+    border: 1px solid var(--color-violet);
+    color: var(--color-violet);
+  }
+
+  .btn-fill:hover {
+    color: #fff;
+  }
+
+  .btn-fill:hover::after {
+    transform: scaleX(1);
+  }
+
+  .btn-outline {
+    padding: 0.875rem 1.75rem;
+    border: 1px solid #3a3a3a;
+    color: #888;
+  }
+
+  .btn-outline:hover {
+    color: #fff;
+    border-color: #fff;
+  }
+
+  .btn-outline::after {
+    background: #1a1a1a;
+  }
+
+  .btn-outline:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Arrow link — no box, just text + animated arrow */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #888;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  @media (min-width: 1024px) {
+    .link-arrow {
+      font-size: 0.82rem;
+    }
+  }
+
+  .link-arrow:hover { color: #fff; }
+
+  .link-arrow .arrow {
+    display: inline-block;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .link-arrow:hover .arrow { transform: translateX(6px); }
+}
+
+/* ── Glitch layers ─────────────────────────────────────────────────────── */
+.glitch-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-wrapper::before,
+.glitch-wrapper::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch-wrapper::before {
+  color: #9d45f5;
+  animation: glitch-before 4s infinite;
+  clip-path: inset(100% 0 0 0);
+}
+
+.glitch-wrapper::after {
+  color: #c084fc;
+  animation: glitch-after 4s infinite;
+  clip-path: inset(100% 0 0 0);
+}
+
+@keyframes glitch-before {
+  0%, 85%, 100% { transform: translate(0); clip-path: inset(100% 0 0 0); }
+  87% { transform: translate(-3px, -2px); clip-path: inset(10% 0 60% 0); }
+  89% { transform: translate(3px, 2px);  clip-path: inset(50% 0 20% 0); }
+  91% { transform: translate(-2px, 1px); clip-path: inset(30% 0 40% 0); }
+  93% { transform: translate(2px, -1px); clip-path: inset(70% 0 5%  0); }
+}
+
+@keyframes glitch-after {
+  0%, 85%, 100% { transform: translate(0); clip-path: inset(100% 0 0 0); }
+  87% { transform: translate(3px, 2px);  clip-path: inset(40% 0 30% 0); }
+  89% { transform: translate(-3px, -2px); clip-path: inset(15% 0 55% 0); }
+  91% { transform: translate(1px, -2px); clip-path: inset(60% 0 10% 0); }
+  93% { transform: translate(-2px, 1px); clip-path: inset(5%  0 75% 0); }
+}
+
+/* ── Scanlines (hero only) ─────────────────────────────────────────────── */
+.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.12) 2px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ── Marquee ───────────────────────────────────────────────────────────── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Clip-path wipe reveal ─────────────────────────────────────────────── */
+.wipe-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wipe-reveal.revealed {
+  clip-path: inset(0 0% 0 0);
+}
