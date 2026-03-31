@@ -9,7 +9,9 @@ const imageModules = import.meta.glob<{ default: string }>(
   '../assets/images/gallery/*',
   { eager: true }
 )
-const rawImages = Object.values(imageModules).map((m) => m.default)
+const rawImages = Object.entries(imageModules)
+  .filter(([path]) => !path.includes('hm.JPG'))
+  .map(([, m]) => m.default)
 
 // Shuffle once at module load time
 function shuffle<T>(arr: T[]): T[] {
