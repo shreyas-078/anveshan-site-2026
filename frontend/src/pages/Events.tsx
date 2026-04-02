@@ -83,37 +83,6 @@ function EventCard({ event, delay }: { event: Event; delay: number }) {
             </div>
           )}
 
-          {/* Category badge top-left */}
-          <div className="absolute top-3 left-3">
-            <span
-              className="font-mono text-[0.5rem] tracking-[0.35em] uppercase px-2 py-1"
-              style={{
-                color,
-                border: `1px solid ${color}55`,
-                background: `${color}12`,
-              }}
-            >
-              {event.category}
-            </span>
-          </div>
-
-          {/* Price badge top-right */}
-          <div className="absolute top-3 right-3">
-            <span className="font-mono text-[0.55rem] text-text-muted bg-[#080808]/80 px-2 py-1">
-              {event.isFree ? 'Free' : `\u20b9${event.price}`}
-            </span>
-          </div>
-
-          {/* Tagline bottom-left — fades in on hover */}
-          <div className="absolute bottom-3 left-3 right-3">
-            <p
-              className="font-mono text-[0.5rem] tracking-widest uppercase transition-opacity duration-300"
-              style={{ color, opacity: 0 }}
-            >
-              {tagline}
-            </p>
-          </div>
-
           {/* Hover: gradient reveal from bottom */}
           <div
             className="absolute inset-x-0 bottom-0 h-20 translate-y-full group-hover:translate-y-0 transition-transform duration-400"

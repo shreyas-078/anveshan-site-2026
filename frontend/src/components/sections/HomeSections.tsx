@@ -30,7 +30,7 @@ const categories = [
     id: 'technical',
     label: 'Technical',
     count: events.filter((e) => e.category === 'technical').length,
-    blurb: 'Web dev, debugging, AI challenges, and Code Arena.',
+    blurb: 'Web dev, black box, AI challenges, cyber security, and Code Arena.',
     accent: '#8A2BE2',
   },
   {
@@ -131,7 +131,7 @@ function CategoryGrid() {
 }
 
 /* ── Event name marquee ───────────────────────────────────────────── */
-const marqueeItems = events.filter((e) => e.id !== 'bug-busters').map((e) => e.name)
+const marqueeItems = events.filter((e) => e.id !== 'black-box').map((e) => e.name)
 
 function EventMarquee() {
   return (
