@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import ripImg from '../../assets/images/easter-eggs/rip.jpg'
 
 const pageLinks = [
   { label: 'About',    href: '/about' },
@@ -16,6 +18,9 @@ const policyLinks = [
 ]
 
 export function Footer() {
+  const [ripHovered, setRipHovered] = useState(false)
+  const [shreyasHovered, setShreyasHovered] = useState(false)
+
   return (
     <footer className="relative z-10 border-t border-[#1a1a1a] bg-[#080808]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
@@ -73,10 +78,37 @@ export function Footer() {
 
         <div className="mt-12 pt-6 border-t border-[#1a1a1a] flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="font-mono text-[0.6rem] lg:text-[0.65rem] text-text-muted tracking-widest">
-            &copy; 2026 Anveshan, JSSATE Bangalore. All rights reserved.
+            &copy; 2026{' '}
+            <span
+              className="relative cursor-default"
+              onMouseEnter={() => setRipHovered(true)}
+              onMouseLeave={() => setRipHovered(false)}
+            >
+              Anveshan 2026
+              {ripHovered && (
+                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 pointer-events-none">
+                  <img
+                    src={ripImg}
+                    alt=""
+                    className="w-32 h-auto rounded shadow-lg border border-[#2a2a2a]"
+                  />
+                </span>
+              )}
+            </span>
+            , JSSATE Bangalore. All rights reserved.
           </p>
           <p className="font-mono text-[0.6rem] lg:text-[0.65rem] text-text-muted">
-            Built by Shreyas Salankimatt
+            Built by{' '}
+            <span
+              className="relative cursor-default"
+              onMouseEnter={() => setShreyasHovered(true)}
+              onMouseLeave={() => setShreyasHovered(false)}
+            >
+              Shreyas Salankimatt
+              {shreyasHovered && (
+                <span className="ml-1 text-text-muted opacity-60">(out of pity)</span>
+              )}
+            </span>
           </p>
         </div>
       </div>
