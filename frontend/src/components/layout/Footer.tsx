@@ -90,7 +90,7 @@ export function Footer() {
                   <img
                     src={ripImg}
                     alt=""
-                    className="w-32 h-auto rounded shadow-lg border border-[#2a2a2a]"
+                    className="w-48 h-auto rounded shadow-lg border border-[#2a2a2a]"
                   />
                 </span>
               )}
@@ -106,7 +106,7 @@ export function Footer() {
             >
               Shreyas Salankimatt
               {shreyasHovered && (
-                <span className="ml-1 text-text-muted opacity-60">(out of pity)</span>
+                <span className="ml-1 text-text-muted opacity-60 animate-slide-in-right">(out of pity)</span>
               )}
             </span>
           </p>
