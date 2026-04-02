@@ -42,12 +42,12 @@ function EventCard({ event, delay }: { event: Event; delay: number }) {
       >
         {/* Poster */}
         <div
-          className="relative aspect-[4/5] sm:aspect-[3/4] overflow-hidden"
+          className="relative overflow-hidden"
           style={{ background: '#0a0a0a' }}
         >
           {/* Category color wash */}
           <div
-            className="absolute inset-0"
+            className="absolute inset-0 z-10 pointer-events-none"
             style={{
               background: `radial-gradient(ellipse at 65% 40%, ${color}28, transparent 65%)`,
             }}
@@ -55,7 +55,7 @@ function EventCard({ event, delay }: { event: Event; delay: number }) {
 
           {/* Scanlines overlay */}
           <div
-            className="absolute inset-0 pointer-events-none opacity-30"
+            className="absolute inset-0 pointer-events-none opacity-30 z-20"
             style={{
               backgroundImage: 'repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.18) 2px, rgba(0,0,0,0.18) 4px)',
             }}
@@ -66,14 +66,14 @@ function EventCard({ event, delay }: { event: Event; delay: number }) {
             <img 
               src={event.image} 
               alt={event.name}
-              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center overflow-hidden px-4">
+            <div className="relative aspect-[3/4] flex items-center justify-center overflow-hidden px-4 z-0">
               <span
                 className="font-azurite leading-none text-center select-none whitespace-nowrap"
                 style={{
-                  fontSize: 'clamp(2.2rem, 7vw, 3.8rem)',
+                  fontSize: 'clamp(2rem, 5vw, 3rem)',
                   color: 'rgba(255,255,255,0.045)',
                   letterSpacing: '0.05em',
                 }}
