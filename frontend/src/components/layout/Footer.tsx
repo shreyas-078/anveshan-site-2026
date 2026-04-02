@@ -86,11 +86,11 @@ export function Footer() {
             >
               Anveshan 2026
               {ripHovered && (
-                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 pointer-events-none">
+                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 pointer-events-none w-96">
                   <img
                     src={ripImg}
                     alt=""
-                    className="w-48 h-auto rounded shadow-lg border border-[#2a2a2a]"
+                    className="w-full h-auto rounded shadow-lg border border-[#2a2a2a]"
                   />
                 </span>
               )}
