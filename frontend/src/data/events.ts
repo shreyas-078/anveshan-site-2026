@@ -181,6 +181,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '5 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.34.23.jpeg',
   },
   {
     id: 'bgmi',
@@ -197,6 +198,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '4 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.34.24 (1).jpeg',
   },
   {
     id: 'free-fire',
@@ -213,6 +215,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '4 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.34.24.jpeg',
   },
 
   // ── Sports ────────────────────────────────────────────────────────────────
@@ -231,6 +234,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '11 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.34.jpeg',
   },
   {
     id: 'football',
@@ -247,6 +251,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '5 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.35 (1).jpeg',
   },
   {
     id: 'volleyball',
@@ -263,6 +268,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '6 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.35.jpeg',
   },
   {
     id: 'basketball',
@@ -279,6 +285,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '5 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.36.jpeg',
   },
   {
     id: 'throwball',
@@ -295,6 +302,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '7 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.37.jpeg',
   },
   {
     id: 'table-tennis',
@@ -311,6 +319,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: 'Individual',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.38.jpeg',
   },
 ]
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import Lightbox from 'yet-another-react-lightbox'
 import Zoom from 'yet-another-react-lightbox/plugins/zoom'
 import 'yet-another-react-lightbox/styles.css'
@@ -6,19 +6,21 @@ import Masonry from 'react-masonry-css'
 import { motion } from 'framer-motion'
 import { ScrollReveal } from '../ui/ScrollReveal'
 
-// Placeholder gallery images using gradient SVGs
-const galleryImages = Array.from({ length: 12 }, (_, i) => ({
-  id: `gallery-${i + 1}`,
-  src: `https://picsum.photos/seed/anveshan${i + 1}/800/${400 + (i % 3) * 100}`,
-  alt: `Anveshan ${2025 - (i % 2)} — Event Highlights`,
-  thumb: `https://picsum.photos/seed/anveshan${i + 1}/400/${200 + (i % 3) * 50}`,
-  year: i % 3 === 0 ? 2024 : 2025,
-}))
+// Import real gallery photos using absolute project paths
+const galleryModules = import.meta.glob<string>(
+  '/src/assets/images/gallery/*.{jpg,jpeg,png,JPG,JPEG}',
+  { eager: true, as: 'url' }
+)
 
-const slides = galleryImages.map((img) => ({
-  src: img.src,
-  alt: img.alt,
-}))
+const galleryImages = Object.entries(galleryModules)
+  .slice(0, 12) // Show a curated subset for the section
+  .map(([path, url], i) => ({
+    id: `gallery-sec-${i}-${path}`,
+    src: url,
+    alt: `Anveshan — Event Highlights`,
+    thumb: url,
+    year: i % 2 === 0 ? 2024 : 2025,
+  }))
 
 const breakpoints = {
   default: 3,
@@ -29,6 +31,10 @@ const breakpoints = {
 export function Gallery() {
   const [lightboxOpen, setLightboxOpen] = useState(false)
   const [lightboxIndex, setLightboxIndex] = useState(0)
+
+  const slides = useMemo(() => 
+    galleryImages.map((img) => ({ src: img.src, alt: img.alt })), 
+  [])
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index)
@@ -73,7 +79,7 @@ export function Gallery() {
                 viewport={{ once: true }}
                 transition={{ delay: (index % 6) * 0.08, duration: 0.5 }}
                 onClick={() => openLightbox(index)}
-                className="relative group cursor-pointer overflow-hidden rounded-sm neon-border"
+                className="relative group cursor-pointer overflow-hidden rounded-sm"
               >
                 <img
                   src={img.thumb}
@@ -107,12 +113,6 @@ export function Gallery() {
               </motion.div>
             ))}
           </Masonry>
-        </div>
-
-        <div className="mt-6 text-center">
-          <p className="font-mono text-xs text-text-muted tracking-widest">
-            * Placeholder images shown. Real photos from previous editions coming soon.
-          </p>
         </div>
       </div>
 

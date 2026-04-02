@@ -42,7 +42,7 @@ function EventCard({ event, delay }: { event: Event; delay: number }) {
       >
         {/* Poster */}
         <div
-          className="relative h-48 sm:h-52 overflow-hidden"
+          className="relative aspect-[4/5] sm:aspect-[3/4] overflow-hidden"
           style={{ background: '#0a0a0a' }}
         >
           {/* Category color wash */}
@@ -61,19 +61,27 @@ function EventCard({ event, delay }: { event: Event; delay: number }) {
             }}
           />
 
-          {/* Watermark event name */}
-          <div className="absolute inset-0 flex items-center justify-center overflow-hidden px-4">
-            <span
-              className="font-azurite leading-none text-center select-none whitespace-nowrap"
-              style={{
-                fontSize: 'clamp(2.2rem, 7vw, 3.8rem)',
-                color: 'rgba(255,255,255,0.045)',
-                letterSpacing: '0.05em',
-              }}
-            >
-              {event.name}
-            </span>
-          </div>
+          {/* Event Image if available */}
+          {event.image ? (
+            <img 
+              src={event.image} 
+              alt={event.name}
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+            />
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center overflow-hidden px-4">
+              <span
+                className="font-azurite leading-none text-center select-none whitespace-nowrap"
+                style={{
+                  fontSize: 'clamp(2.2rem, 7vw, 3.8rem)',
+                  color: 'rgba(255,255,255,0.045)',
+                  letterSpacing: '0.05em',
+                }}
+              >
+                {event.name}
+              </span>
+            </div>
+          )}
 
           {/* Category badge top-left */}
           <div className="absolute top-3 left-3">
@@ -123,25 +131,25 @@ function EventCard({ event, delay }: { event: Event; delay: number }) {
         </div>
 
         {/* Card body */}
-        <div className="p-5 border-t border-[#1a1a1a]">
+        <div className="p-3.5 border-t border-[#1a1a1a]">
           <p
-            className="font-display text-base sm:text-lg lg:text-xl font-bold text-white leading-tight group-hover:translate-x-1 transition-transform duration-300"
+            className="font-display text-[0.8rem] sm:text-[0.85rem] lg:text-[0.9rem] font-bold text-white leading-tight group-hover:translate-x-1 transition-transform duration-300"
             style={{ transitionTimingFunction: ease }}
           >
             {event.name}
           </p>
-          <div className="mt-3 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-3 min-w-0">
-              <span className="font-mono text-[0.55rem] text-text-muted tracking-wide truncate">
+          <div className="mt-2.5 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="font-mono text-[0.5rem] lg:text-[0.55rem] text-text-muted tracking-wide truncate">
                 {event.date}
               </span>
               <span className="font-mono text-[0.5rem] text-[#2a2a2a]">/</span>
-              <span className="font-mono text-[0.55rem] text-text-muted tracking-wide truncate hidden sm:block">
+              <span className="font-mono text-[0.5rem] lg:text-[0.55rem] text-text-muted tracking-wide truncate hidden sm:block">
                 {event.teamSize}
               </span>
             </div>
             <span
-              className="font-mono text-[0.75rem] text-text-muted group-hover:text-white group-hover:translate-x-1 transition-all duration-200 shrink-0"
+              className="font-mono text-[0.65rem] text-text-muted group-hover:text-white group-hover:translate-x-1 transition-all duration-200 shrink-0"
             >
               &#8594;
             </span>
@@ -209,13 +217,13 @@ export function Events() {
         </div>
 
         {/* Event grid */}
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-7">
+        <div className="mt-10 grid grid-cols-2 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 lg:gap-5">
           {filtered.map((event, i) => (
             <EventCard key={event.id} event={event} delay={i * 0.04} />
           ))}
           {filtered.length === 0 && (
-            <div className="col-span-full py-16 text-center">
-              <p className="font-mono text-sm text-text-muted">No events in this category.</p>
+            <div className="col-span-full py-20 text-center">
+              <p className="font-mono text-xs text-text-muted">No events in this category.</p>
             </div>
           )}
         </div>
