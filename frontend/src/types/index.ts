@@ -14,6 +14,7 @@ export interface Event {
   isFree: boolean
   isStaffOnly: boolean
   teamSize?: string
+  image?: string
 }
 
 export interface TeamMember {

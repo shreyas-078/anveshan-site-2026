@@ -2,10 +2,8 @@ import { createBrowserRouter } from 'react-router-dom'
 import App from './App'
 import { Home }               from './pages/Home'
 import { About }              from './pages/About'
-// Events archived — swap back to './pages/Events' + EventDetail route when ready
-import { EventsComingSoon }   from './pages/EventsComingSoon'
-// import { Events }          from './pages/Events'
-// import { EventDetail }     from './pages/EventDetail'
+import { Events }             from './pages/Events'
+import { EventDetail }        from './pages/EventDetail'
 import { Gallery }            from './pages/Gallery'
 import { Team }               from './pages/Team'
 import { Merch }              from './pages/Merch'
@@ -22,8 +20,8 @@ export const router = createBrowserRouter([
     children: [
       { index: true,               element: <Home /> },
       { path: 'about',             element: <About /> },
-      { path: 'events',            element: <EventsComingSoon /> },
-      // { path: 'events/:eventId',   element: <EventDetail /> },
+      { path: 'events',            element: <Events /> },
+      { path: 'events/:eventId',   element: <EventDetail /> },
       { path: 'gallery',           element: <Gallery /> },
       { path: 'team',              element: <Team /> },
       { path: 'merch',             element: <Merch /> },

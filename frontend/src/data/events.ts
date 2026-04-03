@@ -17,10 +17,11 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '2–3 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-03 00.25.07.jpeg',
   },
   {
-    id: 'bug-busters',
-    name: 'Bug Busters',
+    id: 'black-box',
+    name: 'Black Box',
     category: 'technical',
     day: 2,
     date: 'April 10, 2026',
@@ -33,6 +34,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '2 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-03 at 00.25.06.jpeg',
   },
   {
     id: 'code-arena',
@@ -49,10 +51,11 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '1–2 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-03 at 00.25.07.jpeg',
   },
   {
-    id: 'lost-prompt-recovery',
-    name: 'Lost Prompt Recovery',
+    id: 'prompt-decoder',
+    name: 'Prompt Decoder',
     category: 'technical',
     day: 3,
     date: 'April 11, 2026',
@@ -65,6 +68,24 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '2 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-03 at 00.28.11.jpeg',
+  },
+  {
+    id: 'cyber-quest',
+    name: 'Cyber Quest',
+    category: 'technical',
+    day: 2,
+    date: 'April 10, 2026',
+    time: '2:00 PM',
+    price: 100,
+    priceUnit: 'team',
+    minTeams: 10,
+    description:
+      'An investigative challenge where participants leverage open-source intelligence (OSINT) techniques to trace digital clues and uncover hidden information.',
+    isFree: false,
+    isStaffOnly: false,
+    teamSize: '2–4 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-03 at 00.28.11 (1).jpeg',
   },
 
   // ── General ───────────────────────────────────────────────────────────────
@@ -181,6 +202,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '5 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.34.24.jpeg',
   },
   {
     id: 'bgmi',
@@ -197,6 +219,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '4 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.34.23.jpeg',
   },
   {
     id: 'free-fire',
@@ -213,6 +236,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '4 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.34.24 (1).jpeg',
   },
 
   // ── Sports ────────────────────────────────────────────────────────────────
@@ -231,6 +255,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '11 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.34.jpeg',
   },
   {
     id: 'football',
@@ -247,6 +272,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '5 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.37.jpeg',
   },
   {
     id: 'volleyball',
@@ -263,6 +289,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '6 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.35.jpeg',
   },
   {
     id: 'basketball',
@@ -279,6 +306,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '5 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.38.jpeg',
   },
   {
     id: 'throwball',
@@ -295,6 +323,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '7 members',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.35 (1).jpeg',
   },
   {
     id: 'table-tennis',
@@ -311,6 +340,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: 'Individual',
+    image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.36.jpeg',
   },
 ]
 
