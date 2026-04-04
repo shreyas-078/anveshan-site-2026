@@ -272,6 +272,18 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '5 members',
+    maxTeams: 10,
+    rules: [
+      'The tournament will be played in a 5-a-side knockout format.',
+      'Each team shall have 5 players on the field + 1 rolling substitute.',
+      'Rolling substitutions are permitted throughout the match.',
+      'Match duration: Two halves of 7 minutes 30 seconds each (15 mins total).',
+      'Kick-ins will be used instead of throw-ins.',
+      'Yellow and Red cards will be enforced as per standard football rules.',
+      'If the match ends in a draw, golden goal penalties will decide the winner.',
+      'The referee’s decision will be final and binding.',
+      'Max 10 teams permitted on a first-come, first-served basis.',
+    ],
     image: '/src/assets/events/WhatsApp Image 2026-04-02 at 23.29.37.jpeg',
   },
   {

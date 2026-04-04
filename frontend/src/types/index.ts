@@ -15,6 +15,8 @@ export interface Event {
   isStaffOnly: boolean
   teamSize?: string
   image?: string
+  rules?: string[]
+  maxTeams?: number | null
 }
 
 export interface TeamMember {
