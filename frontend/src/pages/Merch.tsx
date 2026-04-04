@@ -2,13 +2,15 @@ import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { merchProducts } from '../data/merch'
 import type { MerchProduct } from '../types'
+import shirtImg from '../assets/merhc shirt.jpeg'
 
-const productMeta: Record<string, { headline: string; description: string; visual: string }> = {
+const productMeta: Record<string, { headline: string; description: string; visual: string; image?: string }> = {
   'merch-tshirt': {
     headline: 'The Tee',
     description:
       'Heavyweight 100% cotton. Anveshan 2026 wordmark front-printed. Unisex fit, runs true to size. Pre-shrunk.',
     visual: 'TEE',
+    image: shirtImg,
   },
   'merch-cap': {
     headline: 'The Cap',
@@ -51,12 +53,26 @@ function ProductSection({
         />
         <div className="absolute inset-0 grid-bg opacity-20" />
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-          <span className="font-azurite text-[clamp(4rem,12vw,8rem)] text-white/08 select-none leading-none">
-            {meta.visual}
-          </span>
-          <span className="font-mono text-[0.55rem] text-text-muted/60 tracking-[0.4em] uppercase">
-            Photo coming soon
-          </span>
+          {meta.image ? (
+            <img 
+              src={meta.image} 
+              alt={meta.headline}
+              className="w-full h-full object-cover"
+              style={{
+                opacity: inView ? 1 : 0,
+                transition: `opacity 1.2s ${ease} 0.2s`,
+              }}
+            />
+          ) : (
+            <>
+              <span className="font-azurite text-[clamp(4rem,12vw,8rem)] text-white/08 select-none leading-none">
+                {meta.visual}
+              </span>
+              <span className="font-mono text-[0.55rem] text-text-muted/60 tracking-[0.4em] uppercase">
+                Photo coming soon
+              </span>
+            </>
+          )}
         </div>
         {product.badge && (
           <span className="absolute top-4 left-4 font-mono text-[0.55rem] tracking-widest uppercase px-2 py-1 bg-[#8A2BE2] text-white">

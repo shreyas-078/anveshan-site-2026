@@ -76,6 +76,7 @@ export function EventDetail() {
     ['Team Size',  event.teamSize],
     ['Entry Fee',  event.isFree ? 'Free' : `\u20b9${event.price} per ${event.priceUnit}`],
     event.minTeams != null ? ['Min. Teams', `${event.minTeams} teams required`] : null,
+    event.maxTeams != null ? ['Max. Teams', `${event.maxTeams} slots total`] : null,
   ].filter(Boolean) as [string, string][]
 
   return (
@@ -170,11 +171,35 @@ export function EventDetail() {
               </p>
               <p className="font-body text-sm lg:text-base text-text-muted leading-relaxed">
                 Team size: <span className="text-white">{event.teamSize}</span>.
-                {event.minTeams != null && ` Minimum ${event.minTeams} teams required for the event to proceed.`}
+                {event.minTeams != null && ` Minimum ${event.minTeams} teams required.`}
+                {event.maxTeams != null && ` Maximum limit: ${event.maxTeams} teams.`}
                 {' '}Registration closes 24 hours before the event start time.
               </p>
             </div>
           </SlideIn>
+
+          {/* Rules */}
+          {event.rules && (
+            <SlideIn delay={0.12}>
+              <div className="mt-10">
+                <p className="font-mono text-[0.55rem] lg:text-[0.6rem] text-text-muted tracking-[0.4em] uppercase mb-4">
+                  Rules & Regulations
+                </p>
+                <ul className="space-y-4">
+                  {event.rules.map((rule, i) => (
+                    <li key={i} className="flex items-start gap-4">
+                      <span className="font-mono text-[#8A2BE2] text-[0.65rem] mt-1.5 shrink-0">
+                        {String(i + 1).padStart(2, '0')} //
+                      </span>
+                      <p className="font-body text-sm lg:text-base text-text leading-relaxed">
+                        {rule}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </SlideIn>
+          )}
 
           {/* Register */}
           <SlideIn delay={0.14}>

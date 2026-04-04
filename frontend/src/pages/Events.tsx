@@ -11,13 +11,7 @@ const categoryColor: Record<string, string> = {
   sports:    '#6d28d9',
 }
 
-/* per-category tagline for the poster */
-const categoryTagline: Record<string, string> = {
-  technical: 'Code. Debug. Innovate.',
-  gaming:    'Aim. Survive. Dominate.',
-  sports:    'Run. Compete. Win.',
-  general:   'Explore. Create. Play.',
-}
+
 
 const ease = 'cubic-bezier(0.22,1,0.36,1)'
 
@@ -25,7 +19,6 @@ function EventCard({ event, delay }: { event: Event; delay: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const inView = useInView(ref, { once: true, margin: '-30px' })
   const color = categoryColor[event.category] || '#8A2BE2'
-  const tagline = categoryTagline[event.category] || ''
 
   return (
     <div
