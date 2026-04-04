@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 import { merchProducts } from '../data/merch'
 import type { MerchProduct } from '../types'
-import shirtImg from '../assets/merhc shirt.jpeg'
+import shirtImg from '../assets/merch/merhc shirt.jpeg'
 
 const productMeta: Record<string, { headline: string; description: string; visual: string; image?: string }> = {
   'merch-tshirt': {
