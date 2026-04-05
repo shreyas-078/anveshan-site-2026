@@ -87,3 +87,12 @@ export interface PaymentStatusResponse {
   participant_name?: string
   order_type?: 'registration' | 'merch'
 }
+
+export interface Sponsor {
+  id: string
+  name: string
+  type: 'title' | 'co' | 'event'
+  description?: string
+  logo?: string
+  website?: string
+}
