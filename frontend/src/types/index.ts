@@ -39,6 +39,7 @@ export interface MerchProduct {
   description: string
   price: number
   image: string
+  images?: string[]
   sizes?: string[]
   category: 'apparel' | 'accessories' | 'digital'
   badge?: string

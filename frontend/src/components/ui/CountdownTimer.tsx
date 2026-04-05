@@ -43,9 +43,28 @@ export function CountdownTimer() {
 
   if (isExpired) {
     return (
-      <p className="font-mono text-sm text-[#8A2BE2] tracking-[0.4em] uppercase">
-        Anveshan 2026 is live
-      </p>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.92 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+        className="flex flex-col items-center gap-3"
+      >
+        <div className="flex items-center gap-2">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8A2BE2] opacity-75" />
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#8A2BE2]" />
+          </span>
+          <span className="font-mono text-[0.6rem] text-[#8A2BE2] tracking-[0.4em] uppercase">
+            Live now
+          </span>
+        </div>
+        <p className="font-azurite text-4xl sm:text-5xl lg:text-6xl text-white leading-none text-center">
+          Enjoy the Fest!
+        </p>
+        <p className="font-mono text-[0.6rem] text-text-muted tracking-[0.3em] uppercase">
+          Apr 09 – 11 &middot; JSSATE Bangalore
+        </p>
+      </motion.div>
     )
   }
 

@@ -7,6 +7,101 @@ import { merchProducts } from '../../data/merch'
 import type { MerchProduct } from '../../types'
 import toast from 'react-hot-toast'
 
+function ImageCarousel({ images, badge }: { images: string[]; badge?: string }) {
+  const [current, setCurrent] = useState(0)
+
+  const prev = (e: React.MouseEvent) => {
+    e.preventDefault()
+    setCurrent((c) => (c - 1 + images.length) % images.length)
+  }
+  const next = (e: React.MouseEvent) => {
+    e.preventDefault()
+    setCurrent((c) => (c + 1) % images.length)
+  }
+
+  if (images.length === 0) {
+    return (
+      <div className="relative aspect-square bg-[#0f0f0f] flex flex-col items-center justify-center gap-2 overflow-hidden">
+        <div
+          className="absolute inset-0 opacity-20 pointer-events-none"
+          style={{ background: 'radial-gradient(circle at 40% 40%, rgba(138,43,226,0.5), transparent 60%)' }}
+        />
+        {badge && (
+          <span className="absolute top-3 right-3 z-10 font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 bg-[#8A2BE2] text-white">
+            {badge}
+          </span>
+        )}
+        <span className="relative z-10 font-mono text-[0.5rem] text-text-muted/60 tracking-[0.3em] uppercase">
+          Photo coming soon
+        </span>
+      </div>
+    )
+  }
+
+  return (
+    <div className="relative aspect-square bg-[#0f0f0f] overflow-hidden group/carousel">
+      <div
+        className="absolute inset-0 opacity-20 pointer-events-none z-10"
+        style={{ background: 'radial-gradient(circle at 40% 40%, rgba(138,43,226,0.5), transparent 60%)' }}
+      />
+
+      {/* Slides */}
+      <AnimatePresence mode="wait">
+        <motion.img
+          key={current}
+          src={images[current]}
+          alt={`Product view ${current + 1}`}
+          className="absolute inset-0 w-full h-full object-contain p-4"
+          initial={{ opacity: 0, x: 30 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -30 }}
+          transition={{ duration: 0.25, ease: 'easeInOut' }}
+        />
+      </AnimatePresence>
+
+      {/* Nav arrows — only shown when multiple images */}
+      {images.length > 1 && (
+        <>
+          <button
+            onClick={prev}
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 flex items-center justify-center bg-black/60 border border-[#2a2a2a] text-white opacity-0 group-hover/carousel:opacity-100 hover:border-[#8A2BE2] hover:text-[#8A2BE2] transition-all duration-200 cursor-pointer"
+            aria-label="Previous image"
+          >
+            &#8592;
+          </button>
+          <button
+            onClick={next}
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-20 w-7 h-7 flex items-center justify-center bg-black/60 border border-[#2a2a2a] text-white opacity-0 group-hover/carousel:opacity-100 hover:border-[#8A2BE2] hover:text-[#8A2BE2] transition-all duration-200 cursor-pointer"
+            aria-label="Next image"
+          >
+            &#8594;
+          </button>
+
+          {/* Dot indicators */}
+          <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 z-20 flex gap-1.5">
+            {images.map((_, i) => (
+              <button
+                key={i}
+                onClick={(e) => { e.preventDefault(); setCurrent(i) }}
+                className={`w-1.5 h-1.5 rounded-full transition-all duration-200 cursor-pointer ${
+                  i === current ? 'bg-[#8A2BE2] w-3' : 'bg-white/30 hover:bg-white/60'
+                }`}
+                aria-label={`View image ${i + 1}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+
+      {badge && (
+        <span className="absolute top-3 right-3 z-20 font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 bg-[#8A2BE2] text-white">
+          {badge}
+        </span>
+      )}
+    </div>
+  )
+}
+
 function MerchCard({ product }: { product: MerchProduct }) {
   const [selectedSize, setSelectedSize] = useState<string | undefined>(
     product.sizes ? product.sizes[2] : undefined
@@ -25,39 +120,15 @@ function MerchCard({ product }: { product: MerchProduct }) {
     })
   }
 
+  const images = product.images ?? []
+
   return (
     <motion.div
       variants={staggerItem}
       className="neon-border rounded-sm bg-surface flex flex-col group hover:bg-surface-2 transition-colors duration-300 overflow-hidden"
     >
-      {/* Product image placeholder */}
-      <div className="relative aspect-square bg-[#0f0f0f] flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-30"
-          style={{
-            background: `radial-gradient(circle at 40% 40%, rgba(138,43,226,0.5), transparent 60%)`,
-          }}
-        />
-        <span className="relative z-10 text-6xl select-none">
-          {product.id === 'merch-01'
-            ? '👕'
-            : product.id === 'merch-02'
-            ? '🧥'
-            : product.id === 'merch-03'
-            ? '🧢'
-            : product.id === 'merch-04'
-            ? '🎨'
-            : product.id === 'merch-05'
-            ? '👜'
-            : '☕'}
-        </span>
-
-        {product.badge && (
-          <span className="absolute top-3 right-3 font-mono text-[10px] tracking-widest uppercase px-2 py-0.5 rounded-sm bg-[#8A2BE2] text-white">
-            {product.badge}
-          </span>
-        )}
-      </div>
+      {/* Product image carousel */}
+      <ImageCarousel images={images} badge={product.badge} />
 
       {/* Info */}
       <div className="p-4 flex flex-col gap-3 flex-1">

@@ -14,44 +14,52 @@ export const teamMembers: TeamMember[] = [
   },
   {
     id: 'tm-03',
+    name: 'Avaneesh G B',
+    role: 'Technical Head',
+  },
+  {
+    id: 'tm-04',
     name: 'Raghunandan U',
     role: 'Sponsorship Head',
   },
   {
-    id: 'tm-04',
+    id: 'tm-05',
+    name: 'Prajwal R',
+    role: 'Sponsorship Head',
+  },
+  {
+    id: 'tm-06',
+    name: 'Pruthvik S',
+    role: 'PR Head',
+  },
+  {
+    id: 'tm-07',
     name: 'Vindhya H K',
     role: 'PR Head',
   },
   {
-    id: 'tm-05',
-    name: 'Avaneesh G B',
-    role: 'Hackathon Head',
-  },
-  {
-    id: 'tm-06',
-    name: 'Nitin C',
+    id: 'tm-08',
+    name: 'Nithin Choudary A',
     role: 'Finance Head',
   },
   {
-    id: 'tm-07',
+    id: 'tm-09',
     name: 'Amogh V N',
     role: 'Sports Head',
   },
   {
-    id: 'tm-08',
+    id: 'tm-10',
     name: 'Dhruvi V',
     role: 'Decor Head',
   },
   {
-    id: 'tm-09',
+    id: 'tm-11',
+    name: 'Sowrabha G D',
+    role: 'Decor Head',
+  },
+  {
+    id: 'tm-12',
     name: 'Sandhya S',
     role: 'Cultural Head',
   },
-  {
-    id: 'tm-10',
-    name: 'Prithvik S',
-    role: 'Design Head',
-  },
-
-
 ]

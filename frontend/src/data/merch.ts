@@ -1,4 +1,7 @@
 import type { MerchProduct } from '../types'
+import merch1 from '../assets/merch/merch1.png'
+import merch2 from '../assets/merch/merch2.png'
+import shirtsize from '../assets/merch/shirtsize.png'
 
 export const merchProducts: MerchProduct[] = [
   {
@@ -7,7 +10,8 @@ export const merchProducts: MerchProduct[] = [
     description:
       'Premium 100% cotton tee with the Anveshan 2026 print. Front chest logo and full back graphic. Pre-shrunk, structured fit.',
     price: 299,
-    image: '/merch/tshirt.svg',
+    image: merch1,
+    images: [merch1, merch2, shirtsize],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
     category: 'apparel',
     badge: 'Bestseller',
