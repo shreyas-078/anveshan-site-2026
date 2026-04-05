@@ -1,6 +1,34 @@
 import type { Event } from '../types'
 
 export const events: Event[] = [
+  // ── Hackathon ────────────────────────────────────────────────────────────
+  {
+    id: 'code-frontier',
+    name: 'Anveshan Hackathon 2026: Code Frontier',
+    category: 'hackathon',
+    day: 2,
+    date: 'April 10, 2026',
+    time: '10:15 AM – 6:30 PM',
+    price: 500,
+    priceUnit: 'team',
+    minTeams: 1,
+    description:
+      'Anveshan Hackathon 2026: Code Frontier, organized by the Department of Computer Science & Engineering, JSS Academy of Technical Education, Bengaluru, is an offline hackathon where participants build innovative solutions to real-world problems within a limited timeframe.',
+    isFree: false,
+    isStaffOnly: false,
+    teamSize: '1 to 4 members',
+    rules: [
+      'Domains: Artificial Intelligence & Machine Learning, Web & App Development, Cybersecurity & OSINT, Open Innovation',
+      'Eligibility: Open to all undergraduate students (CSE and related branches preferred)',
+      'Prize Pool: ₹35,000',
+      'Format: On-spot problem statements at kickoff, Development from 10:15 AM to 6:30 PM, evaluation rounds (initial, mid, final), and Final demo and judging',
+      'Mode: Offline (JSSATE Bengaluru)',
+      'Perks: Certificates, Refreshments',
+      'Sponsored by: SuprMentr and GlobalXcelerat'
+    ],
+    image: '/src/assets/sponsors/hackathon.jpeg',
+  },
+
   // ── Technical ────────────────────────────────────────────────────────────
   {
     id: 'web-wizards',
@@ -514,6 +542,7 @@ export const events: Event[] = [
 export const eventCategories = [
   { id: 'all', label: 'All' },
   { id: 'technical', label: 'Technical' },
+  { id: 'hackathon', label: 'Hackathon' },
   { id: 'general', label: 'General' },
   { id: 'gaming', label: 'Gaming' },
   { id: 'sports', label: 'Sports' },
