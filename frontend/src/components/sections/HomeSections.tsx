@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useInView } from 'framer-motion'
 import { events } from '../../data/events'
+import { sponsors } from '../../data/sponsors'
 import { Marquee } from '../ui/Marquee'
 
 const ease = 'cubic-bezier(0.22,1,0.36,1)'
@@ -141,6 +142,40 @@ function EventMarquee() {
   )
 }
 
+/* ── Sponsor marquee ──────────────────────────────────────────────── */
+function SponsorMarquee() {
+  const allSponsorsWithLogos = sponsors.filter(s => s.logo)
+  
+  return (
+    <section className="py-12 bg-bg overflow-hidden opacity-50 hover:opacity-100 transition-opacity duration-700">
+      <div className="container mx-auto px-6 mb-8 text-center">
+        <p className="font-mono text-[0.5rem] text-text-muted tracking-[0.5em] uppercase">
+          Supported by visionary brands
+        </p>
+      </div>
+      <div className="flex items-center gap-12 whitespace-nowrap animate-marquee">
+         <Marquee 
+          items={allSponsorsWithLogos.map(s => (
+            <div key={s.id} className="flex items-center gap-4 mx-8 group">
+              {s.logo && (
+                <img 
+                  src={s.logo} 
+                  alt={s.name} 
+                  className="h-8 md:h-12 w-auto grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" 
+                />
+              )}
+              <span className="font-display text-sm md:text-base text-white/20 group-hover:text-white/60 transition-colors">
+                {s.name}
+              </span>
+            </div>
+          ))} 
+          speed={20}
+        />
+      </div>
+    </section>
+  )
+}
+
 /* ── CTA band ─────────────────────────────────────────────────────── */
 function CTABand() {
   return (
@@ -172,6 +207,7 @@ export function HomeSections() {
     <>
       <CategoryGrid />
       <EventMarquee />
+      <SponsorMarquee />
       <CTABand />
     </>
   )
