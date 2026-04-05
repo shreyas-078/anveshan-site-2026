@@ -1,6 +1,7 @@
 import { useState, useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
+
 const ease = 'cubic-bezier(0.22,1,0.36,1)'
 
 function FadeUp({ children, delay = 0, className = '' }: {
