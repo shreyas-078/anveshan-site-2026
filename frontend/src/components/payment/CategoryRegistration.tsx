@@ -13,6 +13,7 @@ const categoryFormLinks: Record<string, string> = {
   sports: "https://tinyurl.com/48aty24y",
   apparel: "https://tinyurl.com/mpd8vmr2",
   accessories:"https://tinyurl.com/mpd8vmr2",
+  hackathon: "https://tinyurl.com/ye23esux",
 }
 
 export function CategoryRegistration({ event }: Props) {
