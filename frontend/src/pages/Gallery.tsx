@@ -8,11 +8,11 @@ import Masonry from 'react-masonry-css'
 // Import both general gallery and event-specific photos using absolute project paths
 const galleryModules = import.meta.glob<string>(
   '/src/assets/images/gallery/*.{jpg,jpeg,png,JPG,JPEG}',
-  { eager: true, as: 'url' }
+  { eager: true, query: '?url', import: 'default' }
 )
 const eventModules = import.meta.glob<string>(
   '/src/assets/events/*.{jpg,jpeg,png,JPG,JPEG}',
-  { eager: true, as: 'url' }
+  { eager: true, query: '?url', import: 'default' }
 )
 
 type Category = 'all' | 'memories' | 'sports' | 'gaming'

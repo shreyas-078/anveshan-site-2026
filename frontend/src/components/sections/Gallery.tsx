@@ -9,7 +9,7 @@ import { ScrollReveal } from '../ui/ScrollReveal'
 // Import real gallery photos using absolute project paths
 const galleryModules = import.meta.glob<string>(
   '/src/assets/images/gallery/*.{jpg,jpeg,png,JPG,JPEG}',
-  { eager: true, as: 'url' }
+  { eager: true, query: '?url', import: 'default' }
 )
 
 const galleryImages = Object.entries(galleryModules)
