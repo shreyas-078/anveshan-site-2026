@@ -2,7 +2,9 @@ import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useInView } from 'framer-motion'
 import { events } from '../../data/events'
+import { sponsors } from '../../data/sponsors'
 import { Marquee } from '../ui/Marquee'
+import type { EventCategory } from '../../types'
 
 const ease = 'cubic-bezier(0.22,1,0.36,1)'
 
@@ -25,33 +27,40 @@ function FadeIn({ children, delay = 0, className = '' }: { children: React.React
 }
 
 /* ── Category grid ────────────────────────────────────────────────── */
-const categories = [
+const categories: { id: EventCategory; label: string; count: number; blurb: string; accent: string }[] = [
   {
     id: 'technical',
     label: 'Technical',
     count: events.filter((e) => e.category === 'technical').length,
-    blurb: 'Web dev, black box, AI challenges, cyber security, and Code Arena.',
+    blurb: 'Web dev, black box, AI challenges, and Code Arena.',
     accent: '#8A2BE2',
+  },
+  {
+    id: 'hackathon',
+    label: 'Hackathon',
+    count: events.filter((e) => e.category === 'hackathon').length,
+    blurb: 'The flagship 24-hour sprint to build the future.',
+    accent: '#9d45f5',
   },
   {
     id: 'gaming',
     label: 'Gaming',
     count: events.filter((e) => e.category === 'gaming').length,
-    blurb: 'Valorant, BGMI, Free Fire — pre-fest online tournaments.',
-    accent: '#9d45f5',
+    blurb: 'Valorant, BGMI, Free Fire — online tournaments.',
+    accent: '#6d28d9',
   },
   {
     id: 'sports',
     label: 'Sports',
     count: events.filter((e) => e.category === 'sports').length,
-    blurb: 'Cricket, football, basketball, volleyball, and more.',
-    accent: '#6d28d9',
+    blurb: 'Cricket, football, basketball, and more.',
+    accent: '#a855f7',
   },
   {
     id: 'general',
     label: 'General',
     count: events.filter((e) => e.category === 'general').length,
-    blurb: 'Treasure hunts, cine quiz, cinematography, and campus games.',
+    blurb: 'Treasure hunts, cine quiz, and campus games.',
     accent: '#7c3aed',
   },
 ]
@@ -113,18 +122,94 @@ function CategoryGrid() {
           What&rsquo;s in store
         </p>
         <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-12">
-          Four arenas.
+          Five arenas.
           <br />
           <span className="text-[#8A2BE2]">One stage.</span>
         </h2>
       </FadeIn>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-[#1a1a1a]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-[#1a1a1a]">
         {categories.map((cat, i) => (
           <div key={cat.id} className="bg-bg">
             <CategoryCard cat={cat} delay={i * 0.07} />
           </div>
         ))}
+      </div>
+    </section>
+  )
+}
+
+/* ── Hackathon Featured ───────────────────────────────────────────── */
+function HackathonFeatured() {
+  const hackathon = events.find(e => e.id === 'code-frontier')
+  if (!hackathon) return null
+
+  return (
+    <section className="bg-[#050505] border-y border-[#1a1a1a] overflow-hidden">
+      <div className="max-w-6xl mx-auto section-padding py-24 lg:py-32">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <FadeIn>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#8A2BE2]/30 bg-[#8A2BE2]/10 mb-6">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8A2BE2] opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#8A2BE2]"></span>
+              </span>
+              <span className="font-mono text-[0.6rem] text-[#8A2BE2] tracking-widest uppercase">
+                Featured Event
+              </span>
+            </div>
+            
+            <h2 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
+              Code Frontier <br />
+              <span className="text-glow-sm text-[#8A2BE2]">Hackathon</span>
+            </h2>
+            
+            <p className="font-body text-base lg:text-lg text-text-muted leading-relaxed mb-8 max-w-xl">
+              {hackathon.description}
+            </p>
+
+            <div className="grid grid-cols-2 gap-6 mb-10">
+              <div>
+                <p className="font-mono text-[0.6rem] text-text-muted tracking-widest uppercase mb-1">Prize Pool</p>
+                <p className="font-display text-2xl font-bold text-white">₹35,000</p>
+              </div>
+              <div>
+                <p className="font-mono text-[0.6rem] text-text-muted tracking-widest uppercase mb-1">Date</p>
+                <p className="font-display text-2xl font-bold text-white">April 10, 2026</p>
+              </div>
+              <div className="col-span-2">
+                <p className="font-mono text-[0.6rem] text-text-muted tracking-widest uppercase mb-1">Domains</p>
+                <p className="font-body text-sm text-white/80">AI & ML, Web & App Dev, Cybersecurity, Open Innovation</p>
+              </div>
+            </div>
+
+            <Link to={`/events/${hackathon.id}`} className="btn btn-fill">
+              View Specifics &#8594;
+            </Link>
+          </FadeIn>
+
+          <FadeIn delay={0.2} className="relative group">
+            {/* Image frame with decorative border */}
+            <div className="relative aspect-video lg:aspect-square overflow-hidden border border-[#2a2a2a] group-hover:border-[#8A2BE2]/50 transition-colors duration-500">
+              {hackathon.image && (
+                <img 
+                  src={hackathon.image} 
+                  alt="Anveshan Hackathon" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+              )}
+              {/* Overlay gradient */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
+              
+              {/* Scanlines for aesthetic */}
+              <div className="absolute inset-0 pointer-events-none opacity-20 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay" />
+            </div>
+
+            {/* Corner accents */}
+            <div className="absolute -top-3 -right-3 w-12 h-12 border-t-2 border-r-2 border-[#8A2BE2] opacity-50 group-hover:opacity-100 transition-opacity" />
+            <div className="absolute -bottom-3 -left-3 w-12 h-12 border-b-2 border-l-2 border-[#8A2BE2] opacity-50 group-hover:opacity-100 transition-opacity" />
+          </FadeIn>
+        </div>
       </div>
     </section>
   )
@@ -138,6 +223,40 @@ function EventMarquee() {
     <div className="border-t border-b border-[#1a1a1a] py-4">
       <Marquee items={marqueeItems} speed={25} />
     </div>
+  )
+}
+
+/* ── Sponsor marquee ──────────────────────────────────────────────── */
+function SponsorMarquee() {
+  const allSponsorsWithLogos = sponsors.filter(s => s.logo)
+  
+  return (
+    <section className="py-12 bg-bg overflow-hidden opacity-50 hover:opacity-100 transition-opacity duration-700">
+      <div className="container mx-auto px-6 mb-8 text-center">
+        <p className="font-mono text-[0.5rem] text-text-muted tracking-[0.5em] uppercase">
+          Supported by visionary brands
+        </p>
+      </div>
+      <div className="flex items-center gap-12 whitespace-nowrap animate-marquee">
+         <Marquee 
+          items={allSponsorsWithLogos.map(s => (
+            <div key={s.id} className="flex items-center gap-4 mx-8 group">
+              {s.logo && (
+                <img 
+                  src={s.logo} 
+                  alt={s.name} 
+                  className="h-8 md:h-12 w-auto grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-500" 
+                />
+              )}
+              <span className="font-display text-sm md:text-base text-white/20 group-hover:text-white/60 transition-colors">
+                {s.name}
+              </span>
+            </div>
+          ))} 
+          speed={20}
+        />
+      </div>
+    </section>
   )
 }
 
@@ -171,7 +290,9 @@ export function HomeSections() {
   return (
     <>
       <CategoryGrid />
+      <HackathonFeatured />
       <EventMarquee />
+      <SponsorMarquee />
       <CTABand />
     </>
   )

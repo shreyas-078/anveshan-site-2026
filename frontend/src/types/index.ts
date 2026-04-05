@@ -1,4 +1,4 @@
-export type EventCategory = 'technical' | 'general' | 'gaming' | 'sports'
+export type EventCategory = 'technical' | 'general' | 'gaming' | 'sports' | 'hackathon'
 
 export interface Event {
   id: string
@@ -86,4 +86,13 @@ export interface PaymentStatusResponse {
   event_name?: string
   participant_name?: string
   order_type?: 'registration' | 'merch'
+}
+
+export interface Sponsor {
+  id: string
+  name: string
+  type: 'title' | 'co' | 'event'
+  description?: string
+  logo?: string
+  website?: string
 }

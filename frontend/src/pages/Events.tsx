@@ -6,8 +6,9 @@ import type { Event } from '../types'
 
 const categoryColor: Record<string, string> = {
   technical: '#8A2BE2',
+  hackathon: '#9d45f5',
   general:   '#7c3aed',
-  gaming:    '#9d45f5',
+  gaming:    '#d946ef',
   sports:    '#6d28d9',
 }
 
