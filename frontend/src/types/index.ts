@@ -1,4 +1,4 @@
-export type EventCategory = 'technical' | 'general' | 'gaming' | 'sports'
+export type EventCategory = 'technical' | 'general' | 'gaming' | 'sports' | 'hackathon'
 
 export interface Event {
   id: string
