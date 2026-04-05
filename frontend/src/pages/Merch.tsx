@@ -25,12 +25,10 @@ function ProductVisual({
   product,
   meta,
   inView,
-  ease,
 }: {
   product: MerchProduct
   meta: { headline: string; description: string; visual: string }
   inView: boolean
-  ease: string
 }) {
   const images = product.images ?? []
   const [current, setCurrent] = useState(0)
@@ -141,7 +139,7 @@ function ProductSection({
       }}
     >
       {/* Product visual */}
-      <ProductVisual product={product} meta={meta} inView={inView} ease={ease} />
+      <ProductVisual product={product} meta={meta} inView={inView} />
 
       {/* Info */}
       <div className="w-full lg:w-1/2 flex flex-col justify-center">
