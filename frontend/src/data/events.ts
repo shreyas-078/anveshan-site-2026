@@ -85,7 +85,7 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: '2–4 members',
-    image: '/src/assets/events/WhatsApp Image 2026-04-03 at 00.28.11 (1).jpeg',
+    image: '/src/assets/events/cyber-quest1.jpeg',
   },
 
   // ── General ───────────────────────────────────────────────────────────────
