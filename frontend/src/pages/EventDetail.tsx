@@ -1,7 +1,8 @@
 import { useState, Suspense, lazy, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { events } from '../data/events'
-import { RegistrationModal } from '../components/payment/RegistrationModal'
+// import { RegistrationModal } from '../components/payment/RegistrationModal'
+import { CategoryRegistration } from '../components/payment/CategoryRegistration'
 import { EventObject3D } from '../components/ui/EventObject3D'
 import type { PageBgVariant } from '../components/ui/PageBackground'
 
@@ -11,15 +12,15 @@ const PageBackground = lazy(() =>
 
 const categoryColor: Record<string, string> = {
   technical: '#8A2BE2',
-  general:   '#7c3aed',
-  gaming:    '#9d45f5',
-  sports:    '#6d28d9',
+  general: '#7c3aed',
+  gaming: '#9d45f5',
+  sports: '#6d28d9',
 }
 
 function categoryVariant(cat: string): PageBgVariant {
   if (cat === 'technical') return 'grid'
-  if (cat === 'gaming')    return 'warp'
-  if (cat === 'sports')    return 'constellation'
+  if (cat === 'gaming') return 'warp'
+  if (cat === 'sports') return 'constellation'
   return 'drift'
 }
 
@@ -52,7 +53,7 @@ function SlideIn({ children, delay = 0, className = '' }: {
 export function EventDetail() {
   const { eventId } = useParams<{ eventId: string }>()
   const event = events.find((e) => e.id === eventId)
-  const [registerOpen, setRegisterOpen] = useState(false)
+  // const [registerOpen, setRegisterOpen] = useState(false)
 
   if (!event) {
     return (
@@ -71,10 +72,10 @@ export function EventDetail() {
   const variant = categoryVariant(event.category)
 
   const detailRows = [
-    ['Date',       event.date],
+    ['Date', event.date],
     event.time !== 'TBD' ? ['Time', event.time] : null,
-    ['Team Size',  event.teamSize],
-    ['Entry Fee',  event.isFree ? 'Free' : `\u20b9${event.price} per ${event.priceUnit}`],
+    ['Team Size', event.teamSize],
+    ['Entry Fee', event.isFree ? 'Free' : `\u20b9${event.price} per ${event.priceUnit}`],
     event.minTeams != null ? ['Min. Teams', `${event.minTeams} teams required`] : null,
     event.maxTeams != null ? ['Max. Teams', `${event.maxTeams} slots total`] : null,
   ].filter(Boolean) as [string, string][]
@@ -201,7 +202,7 @@ export function EventDetail() {
             </SlideIn>
           )}
 
-          {/* Register */}
+          {/* Register
           <SlideIn delay={0.14}>
             <div className="mt-8">
               {!event.isStaffOnly ? (
@@ -222,15 +223,32 @@ export function EventDetail() {
                 </p>
               )}
             </div>
+          </SlideIn> */}
+          <SlideIn delay={0.14}>
+            <div className="mt-8">
+              {!event.isStaffOnly ? (
+                <>
+                  <CategoryRegistration event={event} />
+                  <p className="mt-3 font-mono text-[0.55rem] text-text-muted tracking-wide">
+                    Registration via Google Forms.
+                  </p>
+                </>
+              ) : (
+                <p className="font-mono text-[0.65rem] text-text-muted tracking-widest">
+                  This event is for registered participants only. Check with the event desk.
+                </p>
+              )}
+            </div>
           </SlideIn>
 
         </div>
       </div>
 
-      <RegistrationModal
+      {/* <RegistrationModal
         event={registerOpen ? event : null}
         onClose={() => setRegisterOpen(false)}
-      />
+      /> */}
+
     </main>
   )
 }

@@ -3,6 +3,7 @@ import { useInView } from 'framer-motion'
 import { merchProducts } from '../data/merch'
 import type { MerchProduct } from '../types'
 import shirtImg from '../assets/merch/merhc shirt.jpeg'
+import { MerchPurchase } from '../components/payment/MerchPurchase'
 
 const productMeta: Record<string, { headline: string; description: string; visual: string; image?: string }> = {
   'merch-tshirt': {
@@ -54,8 +55,8 @@ function ProductSection({
         <div className="absolute inset-0 grid-bg opacity-20" />
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
           {meta.image ? (
-            <img 
-              src={meta.image} 
+            <img
+              src={meta.image}
               alt={meta.headline}
               className="w-full h-full object-cover"
               style={{
@@ -115,14 +116,11 @@ function ProductSection({
             </div>
           </div>
         )}
-
         <div className="mt-8">
-          <button
-            disabled
-            className="btn btn-fill opacity-40 cursor-not-allowed"
-          >
-            Buy Now — Coming Soon
-          </button>
+          <MerchPurchase
+            category={product.category}
+            name={product.name}
+          />
         </div>
       </div>
     </div>
