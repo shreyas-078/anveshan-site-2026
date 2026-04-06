@@ -16,9 +16,13 @@ const categoryFormLinks: Record<string, string> = {
   hackathon: "https://tinyurl.com/ye23esux",
 }
 
+const eventFormLinks: Record<string, string> = {
+  housie: "https://tinyurl.com/yeypdpef",
+}
+
 export function CategoryRegistration({ event }: Props) {
   const handleRegister = () => {
-    const baseLink = categoryFormLinks[event.category]
+    const baseLink = eventFormLinks[event.id] ?? categoryFormLinks[event.category]
 
     if (!baseLink) {
       alert("Registration link not available")

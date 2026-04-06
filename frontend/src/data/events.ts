@@ -321,7 +321,7 @@ export const events: Event[] = [
     description:
       'Classic Housie/Bingo with prizes. A numbers game to kick off the final day of Anveshan.',
     isFree: false,
-    isStaffOnly: true,
+    isStaffOnly: false,
     teamSize: 'Individual',
     image: housieImg,
   },
