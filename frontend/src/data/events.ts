@@ -6,7 +6,6 @@ import blackBoxImg from '../assets/events/WhatsApp Image 2026-04-03 at 00.25.06.
 import codeArenaImg from '../assets/events/WhatsApp Image 2026-04-03 at 00.25.07.jpeg'
 import promptDecoderImg from '../assets/events/WhatsApp Image 2026-04-03 at 00.28.11.jpeg'
 import cyberQuestImg from '../assets/events/cyber-quest1.jpeg'
-import resourceRushImg from '../assets/events/treasure-hunt.jpeg'
 import cineQuizImg from '../assets/events/cinequiz.jpeg'
 import mobiGraphyImg from '../assets/events/mobi-graphy.jpeg'
 import geoGuesserImg from '../assets/events/WhatsApp Image 2026-04-03 geo-guesser.jpeg'
@@ -19,6 +18,7 @@ import footballImg from '../assets/events/WhatsApp Image 2026-04-02 at 23.29.37.
 import volleyballImg from '../assets/events/WhatsApp Image 2026-04-02 at 23.29.35.jpeg'
 import basketballImg from '../assets/events/Basket-Ball.jpeg'
 import throwballImg from '../assets/events/WhatsApp Image 2026-04-02 at 23.29.35 (1).jpeg'
+import qrazyHuntImg from '../assets/events/15.png'
 import tableTennisImg from '../assets/events/WhatsApp Image 2026-04-02 at 23.29.36.jpeg'
 
 export const events: Event[] = [
@@ -221,7 +221,7 @@ export const events: Event[] = [
       'Teams must carry all collected resources till the final round.',
       'Fair play is mandatory — no outside help or interference (violation = disqualification).',
     ],
-    image: resourceRushImg,
+    image: qrazyHuntImg,
   },
   {
     id: 'cine-quiz',
