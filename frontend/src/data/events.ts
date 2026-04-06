@@ -209,7 +209,6 @@ export const events: Event[] = [
     isStaffOnly: false,
     teamSize: 'Max 2 members',
     rules: [
-      'Prize Pool: 100',
       'Teams: Max 2 participants per team.',
       'Game involves collecting and completing tasks using given "resources" (items/clues).',
       'Instructions/clues will be provided at each stage or via coordinators.',
@@ -433,7 +432,7 @@ export const events: Event[] = [
       'Each match is 6 overs per side (knockout format).',
       'Each team has 8 players + 1 substitute (fielding only).',
       'Each bowler can bowl a maximum of 2 overs.',
-      'All overs must be bowled full arm. Any chuck or invalid bowling action results in a warning or no ball.',
+      'Atleast two overs must be bowled full arm. Any chuck or invalid bowling action results in a warning or no ball.',
       'All standard dismissals apply (bowled, caught, run-out, stumped).',
       'LBW is not allowed.',
       'Overthrows are not allowed.',
