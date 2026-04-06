@@ -432,6 +432,7 @@ export const events: Event[] = [
       'Each match is 6 overs per side (knockout format).',
       'Each team has 8 players + 1 substitute (fielding only).',
       'Each bowler can bowl a maximum of 2 overs.',
+      'Atleast two overs must be bowled full arm. Any chuck or invalid bowling action results in a warning or no ball.',
       'All standard dismissals apply (bowled, caught, run-out, stumped).',
       'LBW is not allowed.',
       'Overthrows are not allowed.',
