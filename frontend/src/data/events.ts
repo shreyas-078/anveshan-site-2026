@@ -209,7 +209,6 @@ export const events: Event[] = [
     isStaffOnly: false,
     teamSize: 'Max 2 members',
     rules: [
-      'Prize Pool: 100',
       'Teams: Max 2 participants per team.',
       'Game involves collecting and completing tasks using given "resources" (items/clues).',
       'Instructions/clues will be provided at each stage or via coordinators.',
@@ -293,7 +292,7 @@ export const events: Event[] = [
       'A location guessing challenge where teams identify locations across India based on images and videos.',
     isFree: false,
     isStaffOnly: false,
-    teamSize: '2–3 members',
+    teamSize: '1–2 members',
     rules: [
       'Individual participation is not allowed; this is a team-based event.',
       'The game is a location guessing challenge based on images/videos.',
@@ -321,7 +320,7 @@ export const events: Event[] = [
     description:
       'Classic Housie/Bingo with prizes. A numbers game to kick off the final day of Anveshan.',
     isFree: false,
-    isStaffOnly: true,
+    isStaffOnly: false,
     teamSize: 'Individual',
     image: housieImg,
   },
@@ -433,7 +432,7 @@ export const events: Event[] = [
       'Each match is 6 overs per side (knockout format).',
       'Each team has 8 players + 1 substitute (fielding only).',
       'Each bowler can bowl a maximum of 2 overs.',
-      'All overs must be bowled full arm. Any chuck or invalid bowling action results in a warning or no ball.',
+      'Atleast two overs must be bowled full arm. Any chuck or invalid bowling action results in a warning or no ball.',
       'All standard dismissals apply (bowled, caught, run-out, stumped).',
       'LBW is not allowed.',
       'Overthrows are not allowed.',

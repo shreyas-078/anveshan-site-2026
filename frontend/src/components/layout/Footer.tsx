@@ -19,7 +19,6 @@ const policyLinks = [
 
 export function Footer() {
   const [ripHovered, setRipHovered] = useState(false)
-  const [shreyasHovered, setShreyasHovered] = useState(false)
 
   return (
     <footer className="relative z-10 border-t border-[#1a1a1a] bg-[#080808]">
@@ -98,17 +97,7 @@ export function Footer() {
             , JSSATE Bangalore. All rights reserved.
           </p>
           <p className="font-mono text-[0.6rem] lg:text-[0.65rem] text-text-muted">
-            Built by{' '}
-            <span
-              className="relative cursor-default"
-              onMouseEnter={() => setShreyasHovered(true)}
-              onMouseLeave={() => setShreyasHovered(false)}
-            >
-              Shreyas Salankimatt
-              {shreyasHovered && (
-                <span className="ml-1 text-text-muted opacity-60 animate-slide-in-right">(out of pity)</span>
-              )}
-            </span>
+            Built with ♥ by Anveshan Team
           </p>
         </div>
       </div>
