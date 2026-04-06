@@ -53,7 +53,7 @@ const categories: {
         id: "hackathon",
         label: "Hackathon",
         count: events.filter((e) => e.category === "hackathon").length,
-        blurb: "The flagship 24-hour sprint to build the future.",
+        blurb: "The flagship 8-hour sprint to build the future.",
         accent: "#9d45f5",
     },
     {
