@@ -293,7 +293,7 @@ export const events: Event[] = [
       'A location guessing challenge where teams identify locations across India based on images and videos.',
     isFree: false,
     isStaffOnly: false,
-    teamSize: '2–3 members',
+    teamSize: '1–2 members',
     rules: [
       'Individual participation is not allowed; this is a team-based event.',
       'The game is a location guessing challenge based on images/videos.',
