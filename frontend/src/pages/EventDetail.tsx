@@ -50,6 +50,27 @@ function SlideIn({ children, delay = 0, className = '' }: {
   )
 }
 
+function parseTextWithLinks(text: string) {
+  const urlRegex = /(https?:\/\/[^\s]+)/g
+  if (!urlRegex.test(text)) return text
+  return text.split(urlRegex).map((part, i) => {
+    if (part.match(urlRegex)) {
+      return (
+        <a
+          key={i}
+          href={part}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#8A2BE2] underline hover:text-[#9d45f5] transition-colors"
+        >
+          {part}
+        </a>
+      )
+    }
+    return part
+  })
+}
+
 export function EventDetail() {
   const { eventId } = useParams<{ eventId: string }>()
   const event = events.find((e) => e.id === eventId)
@@ -193,7 +214,7 @@ export function EventDetail() {
                         {String(i + 1).padStart(2, '0')} //
                       </span>
                       <p className="font-body text-sm lg:text-base text-text leading-relaxed">
-                        {rule}
+                        {parseTextWithLinks(rule)}
                       </p>
                     </li>
                   ))}
