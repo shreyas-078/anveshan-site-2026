@@ -1,6 +1,4 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import ripImg from '../../assets/images/easter-eggs/rip.jpg'
 
 const pageLinks = [
   { label: 'About',    href: '/about' },
@@ -18,8 +16,6 @@ const policyLinks = [
 ]
 
 export function Footer() {
-  const [ripHovered, setRipHovered] = useState(false)
-
   return (
     <footer className="relative z-10 border-t border-[#1a1a1a] bg-[#080808]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
@@ -77,27 +73,10 @@ export function Footer() {
 
         <div className="mt-12 pt-6 border-t border-[#1a1a1a] flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="font-mono text-[0.6rem] lg:text-[0.65rem] text-text-muted tracking-widest">
-            &copy; 2026{' '}
-            <span
-              className="relative cursor-default"
-              onMouseEnter={() => setRipHovered(true)}
-              onMouseLeave={() => setRipHovered(false)}
-            >
-              Anveshan 2026
-              {ripHovered && (
-                <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 z-50 pointer-events-none w-96">
-                  <img
-                    src={ripImg}
-                    alt=""
-                    className="w-full h-auto rounded shadow-lg border border-[#2a2a2a]"
-                  />
-                </span>
-              )}
-            </span>
-            , JSSATE Bangalore. All rights reserved.
+            &copy; 2026 Anveshan 2026, JSSATE Bangalore. All rights reserved.
           </p>
           <p className="font-mono text-[0.6rem] lg:text-[0.65rem] text-text-muted">
-            Built with ♥ by Anveshan Team
+            Built by Shreyas Salankimatt
           </p>
         </div>
       </div>
