@@ -6,11 +6,11 @@ import blackBoxImg from '../assets/events/WhatsApp Image 2026-04-03 at 00.25.06.
 import codeArenaImg from '../assets/events/WhatsApp Image 2026-04-03 at 00.25.07.jpeg'
 import promptDecoderImg from '../assets/events/WhatsApp Image 2026-04-03 at 00.28.11.jpeg'
 import cyberQuestImg from '../assets/events/cyber-quest1.jpeg'
-import resourceRushImg from '../assets/events/treasure-hunt.jpeg'
+import resourceRushImg from '../assets/events/Qrazy_Hunt.jpeg'
 import cineQuizImg from '../assets/events/cinequiz.jpeg'
 import mobiGraphyImg from '../assets/events/mobi-graphy.jpeg'
 import geoGuesserImg from '../assets/events/WhatsApp Image 2026-04-03 geo-guesser.jpeg'
-import housieImg from '../assets/events/housie.jpeg'
+import housieImg from '../assets/events/Housie(staff).jpeg'
 import valorantImg from '../assets/events/WhatsApp Image 2026-04-02 at 23.34.24.jpeg'
 import bgmiImg from '../assets/events/WhatsApp Image 2026-04-02 at 23.34.23.jpeg'
 import freeFireImg from '../assets/events/WhatsApp Image 2026-04-02 at 23.34.24 (1).jpeg'
@@ -65,9 +65,9 @@ export const events: Event[] = [
       'Design and develop a web application from scratch in a time-limited challenge. Demonstrate your full-stack skills across HTML, CSS, JS, and beyond.',
     isFree: false,
     isStaffOnly: false,
-    teamSize: '2–3 members',
+    teamSize: '1-4 members',
     rules: [
-      'Each team can have 1–2 members.',
+      'Each team can have 1–4 members.',
       'Participants must design and develop a web application within the given time limit.',
       'Use of frameworks, libraries, and APIs is allowed.',
       'Pre-built templates or fully pre-written projects are not allowed.',
@@ -121,7 +121,7 @@ export const events: Event[] = [
       'A head-to-head coding battle where participants solve algorithmic problems under time pressure. Speed, accuracy, and clean logic win.',
     isFree: false,
     isStaffOnly: false,
-    teamSize: '1–2 members',
+    teamSize: '1 member',
     rules: [
       'Participation is individual only.',
       'The contest will consist of multiple elimination rounds.',
@@ -207,8 +207,9 @@ export const events: Event[] = [
       'A fast-paced resource management game testing your strategic thinking and teamwork under pressure.',
     isFree: false,
     isStaffOnly: false,
-    teamSize: 'Max 2 members',
+    teamSize: '1-2 members',
     rules: [
+      'Price pool subject to registrations.',
       'Teams: Max 2 participants per team.',
       'Game involves collecting and completing tasks using given "resources" (items/clues).',
       'Instructions/clues will be provided at each stage or via coordinators.',
@@ -237,9 +238,9 @@ export const events: Event[] = [
       'Put your cinema knowledge to the test. From classic Bollywood to Sandalwood — how much do you really know?',
     isFree: false,
     isStaffOnly: false,
-    teamSize: '2 members',
+    teamSize: '2-3 members',
     rules: [
-      'Team Formation: Each team must consist of exactly 2 members.',
+      'Price pool subject to registrations.',
       'Round 1 (Category Selection & Questions): Teams must choose either Bollywood or Sandalwood. Once selected, the category cannot be changed.',
       'Round 1 Rules: Each team will be asked 3 questions. Time limit: 15 seconds per question. If a team fails to answer, the question will be passed to the next team of the same category.',
       'Round 2 (Identify the Song): Teams will be shown an English-translated version of a song. They must identify the original song from their chosen category.',
@@ -252,7 +253,7 @@ export const events: Event[] = [
   },
   {
     id: 'mobigraphy',
-    name: 'Mobigraphy',
+    name: 'Mobiography',
     category: 'general',
     day: 2,
     date: 'April 10, 2026',
@@ -266,6 +267,7 @@ export const events: Event[] = [
     isStaffOnly: false,
     teamSize: 'Individual',
     rules: [
+      'Price pool subject to registrations.',
       'Individual participation only.',
       'Game involves capturing creative photos/videos using mobile phones only (no cameras allowed).',
       'Themes/tasks will be given on the spot (via projector/coordinators).',
@@ -294,7 +296,7 @@ export const events: Event[] = [
     isStaffOnly: false,
     teamSize: '1–2 members',
     rules: [
-      'Individual participation is not allowed; this is a team-based event.',
+      'Price pool subject to registrations.',
       'The game is a location guessing challenge based on images/videos.',
       'Participants will be shown random visuals from locations across India (including streets, villages, landscapes, markets, etc.).',
       'Teams must identify the correct location (state/city/place) using visual clues.',
@@ -322,6 +324,20 @@ export const events: Event[] = [
     isFree: false,
     isStaffOnly: false,
     teamSize: 'Individual',
+    rules: [
+      'Each player will receive one or more tickets (cards with numbers).',
+      'Each ticket consists of 3 rows and 9 columns.',
+      'Numbers on the tickets range from 1 to 90.',
+      'A host/caller will pick numbers randomly and announce them.',
+      'Players must mark the numbers on their ticket as they are announced using a pen or tokens.',
+      'The caller will continue announcing numbers until all prizes are claimed.',
+      'Winning patterns include: Early Five (first 5 numbers marked).',
+      'Top Line: All numbers in the top row must be marked.',
+      'Middle Line: All numbers in the middle row must be marked.',
+      'Bottom Line: All numbers in the bottom row must be marked.',
+      'Four Corners: All four corner numbers must be marked.',
+      'Full House (Tambola): All numbers on the ticket must be marked.',
+    ],
     image: housieImg,
   },
 
@@ -342,6 +358,7 @@ export const events: Event[] = [
     isStaffOnly: false,
     teamSize: '5 members',
     rules: [
+      'Price pool subject to registrations.',
       'Each team must have 5 players.',
       'Only college students are eligible; a valid ID is required.',
       'Matches will be played in a custom lobby (tournament mode) on the Mumbai server.',
@@ -373,6 +390,7 @@ export const events: Event[] = [
     isStaffOnly: false,
     teamSize: '4 members',
     rules: [
+      'Price pool subject to registrations.',
       'Phase 1 (Preliminary): Teams will be split into groups and will play 3 rounds. The top 5 squads from each group will advance based on kills and placement.',
       'Final Phase: The final showdown will consist of 4 rounds. Previous scores will be reset, and only final phase performance will determine the winner.',
       'Each team must have 4 players (one team per participant group).',
@@ -392,13 +410,14 @@ export const events: Event[] = [
     time: '6:00 PM onwards',
     price: 250,
     priceUnit: 'team',
-    minTeams: 16,
+    minTeams: 10,
     description:
       'High-octane battle royale on mobile. Form your squad, land smart, and outlast everyone else to be the Free Fire champions.',
     isFree: false,
     isStaffOnly: false,
     teamSize: '4 members',
     rules: [
+      'Price pool subject to registrations.',
       'Use of hacks, cheats, mods, or exploiting bugs/glitches is strictly prohibited and will result in immediate disqualification.',
       'Players must use only their registered in-game ID.',
       'Players must ensure a stable internet connection; organizers are not responsible for disconnections.',
@@ -432,7 +451,7 @@ export const events: Event[] = [
       'Each match is 6 overs per side (knockout format).',
       'Each team has 8 players + 1 substitute (fielding only).',
       'Each bowler can bowl a maximum of 2 overs.',
-      'Atleast two overs must be bowled full arm. Any chuck or invalid bowling action results in a warning or no ball.',
+      'Atleast four overs must be bowled full arm. Any chuck or invalid bowling action results in a warning or no ball.',
       'All standard dismissals apply (bowled, caught, run-out, stumped).',
       'LBW is not allowed.',
       'Overthrows are not allowed.',
@@ -452,7 +471,7 @@ export const events: Event[] = [
     category: 'sports',
     day: 2,
     date: 'April 10, 2026',
-    time: '11:00 AM onwards',
+    time: '2:00 PM onwards',
     price: 300,
     priceUnit: 'team',
     minTeams: 8,
@@ -518,17 +537,14 @@ export const events: Event[] = [
     isStaffOnly: false,
     teamSize: '5 members',
     rules: [
-      'Coordinator: Tajinder',
       'Prize Pool: Subject to registration',
       '5 players per team on court.',
       'Match will be played in full court format.',
-      'Game consists of 4 quarters (10-20min each).',
+      'Game consists of 4 quarters (7 min each).',
       'Scoring system: 2 points (inside arc), 3 points (outside arc), 1 point (free throw).',
       'No traveling, double dribble, or carrying allowed.',
       'Free throws awarded on shooting fouls.',
       'Referee decision is final.',
-      'Ground & Equipment: Standard basketball (Size 7), Whistle for referee, Scoreboard / score sheet.',
-      'Volunteers: Minimum 4 required (two referees and one score maintainer).',
       'All players must carry ID cards.',
     ],
     image: basketballImg,
@@ -549,7 +565,7 @@ export const events: Event[] = [
     isStaffOnly: false,
     teamSize: '7 members',
     rules: [
-      'Each team will have 7 players on the court.',
+      'Each team will have 7+2(sub) players on the court.',
       'The ball must be caught and thrown over the net (not hit).',
       'The right-back player will serve from behind the service line.',
       'The ball must be thrown within 3 seconds after catching.',

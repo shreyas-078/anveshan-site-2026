@@ -2,6 +2,7 @@ import type { MerchProduct } from '../types'
 import merch1 from '../assets/merch/merch1.png'
 import merch2 from '../assets/merch/merch2.png'
 import shirtsize from '../assets/merch/shirtsize.png'
+import cap_image from '../assets/merch/cap_image.png'
 
 export const merchProducts: MerchProduct[] = [
   {
@@ -22,7 +23,8 @@ export const merchProducts: MerchProduct[] = [
     description:
       'Structured 6-panel cap with embroidered logo. Adjustable strap, one-size-fits-all. Black on black with violet embroidery.',
     price: 99,
-    image: '/merch/cap.svg',
+    image: cap_image,
+    images: [cap_image],
     category: 'accessories',
   },
 ]

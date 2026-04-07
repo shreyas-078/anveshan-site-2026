@@ -10,10 +10,6 @@ const galleryModules = import.meta.glob<string>(
   '/src/assets/images/gallery/*.{jpg,jpeg,png,JPG,JPEG}',
   { eager: true, query: '?url', import: 'default' }
 )
-const eventModules = import.meta.glob<string>(
-  '/src/assets/events/*.{jpg,jpeg,png,JPG,JPEG}',
-  { eager: true, query: '?url', import: 'default' }
-)
 
 type Category = 'all' | 'memories' | 'sports' | 'gaming'
 
@@ -24,23 +20,12 @@ interface GalleryImage {
   category: Category
 }
 
-const rawImages: GalleryImage[] = [
-  ...Object.entries(galleryModules).map(([path, url], i) => ({
-    id: `m-${i}-${path}`,
-    src: url,
-    alt: 'Anveshan — Memory',
-    category: 'memories' as Category,
-  })),
-  ...Object.entries(eventModules).map(([path, url], i) => {
-    const isGaming = path.includes('23.34') 
-    return {
-      id: `e-${i}-${path}`,
-      src: url,
-      alt: isGaming ? 'Anveshan — Gaming Highlight' : 'Anveshan — Sports Highlight',
-      category: isGaming ? 'gaming' : 'sports' as Category,
-    }
-  })
-]
+const rawImages: GalleryImage[] = Object.entries(galleryModules).map(([path, url], i) => ({
+  id: `m-${i}-${path}`,
+  src: url,
+  alt: 'Anveshan — Memory',
+  category: 'memories',
+}))
 
 const allImages = rawImages // Remove shuffle for now to ensure consistency during debugging
 
@@ -74,7 +59,7 @@ function GalleryItem({
         className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-500" />
-      
+
       {/* Category Tag */}
       <div className="absolute bottom-2 left-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
         <span className="font-mono text-[8px] tracking-[0.2em] uppercase bg-black/60 text-white px-2 py-0.5 rounded-sm">
@@ -91,14 +76,14 @@ export function Gallery() {
   const [lightboxIndex, setLightboxIndex] = useState(0)
 
   const filteredImages = useMemo(() => {
-    return activeCategory === 'all' 
-      ? allImages 
+    return activeCategory === 'all'
+      ? allImages
       : allImages.filter(img => img.category === activeCategory)
   }, [activeCategory])
 
-  const slides = useMemo(() => 
-    filteredImages.map((img) => ({ src: img.src, alt: img.alt })), 
-  [filteredImages])
+  const slides = useMemo(() =>
+    filteredImages.map((img) => ({ src: img.src, alt: img.alt })),
+    [filteredImages])
 
   const openAt = (i: number) => {
     setLightboxIndex(i)
@@ -106,10 +91,10 @@ export function Gallery() {
   }
 
   const categories: { id: Category; label: string }[] = [
-    { id: 'all', label: 'All Photos' },
-    { id: 'memories', label: 'Reliving Memories' },
-    { id: 'sports', label: 'Sports' },
-    { id: 'gaming', label: 'E-Sports' },
+    // { id: 'all', label: 'All Photos' },
+    // { id: 'memories', label: 'Reliving Memories' },
+    // { id: 'sports', label: 'Sports' },
+    // { id: 'gaming', label: 'E-Sports' },
   ]
 
   return (
@@ -136,11 +121,10 @@ export function Gallery() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`font-mono text-[10px] tracking-widest uppercase px-4 py-1.5 rounded-sm border transition-all duration-300 ${
-                  activeCategory === cat.id
+                className={`font-mono text-[10px] tracking-widest uppercase px-4 py-1.5 rounded-sm border transition-all duration-300 ${activeCategory === cat.id
                     ? 'bg-[#8A2BE2] border-[#8A2BE2] text-white shadow-glow-sm'
                     : 'bg-transparent border-[#1a1a1a] text-text-muted hover:border-[#8A2BE2]/40 hover:text-white'
-                }`}
+                  }`}
               >
                 {cat.label}
               </button>
