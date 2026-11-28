@@ -1,6 +1,10 @@
-# Anveshan 2026 — Tech Fest Website
+# Anveshan 2026
 
-> "where tech meets talent" · JSS Academy of Technical Education, Bangalore · April 9–11, 2026
+The official website for **Anveshan 2026**, the tech fest at JSS Academy of Technical Education, Bangalore (April 9-11, 2026).
+A React and Vite front end with a Flask API and Cashfree payments, built by the fest's web team in spring 2026.
+
+> **Archived.** The fest is over and this repository is kept as a record. It is read-only and unmaintained.
+> The history was cleaned before publishing, so commit hashes differ from the original private repo. Authorship is kept, contributor emails were replaced with GitHub noreply addresses, and the internal events spreadsheet was removed.
 
 ---
 
